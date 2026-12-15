@@ -174,35 +174,53 @@
   }
 
 
-  /* ---------- Work: details modal ---------- */
-  var wm = document.querySelector(".js-work-modal");
-  if (wm && typeof wm.showModal === "function") {
-    var wmOpener = null;
-    var q = function (s) { return wm.querySelector(s); };
-    Array.prototype.forEach.call(document.querySelectorAll(".js-work-more"), function (btn) {
-      btn.addEventListener("click", function () {
-        var card = btn.closest(".work-card");
-        var img = card.querySelector(".work-card__media img");
-        var main = card.querySelector(".work-card__cta");
-        q(".js-wm-img").src = img.currentSrc || img.src;
-        q(".js-wm-img").alt = img.alt;
-        q(".js-wm-brand").textContent = card.querySelector(".work-card__brand").textContent;
-        q(".js-wm-title").textContent = card.querySelector(".work-card__link").firstChild.textContent;
-        q(".js-wm-result").textContent = card.querySelector(".work-card__result").textContent;
-        q(".js-wm-details").textContent = card.getAttribute("data-details");
-        var cta = q(".js-wm-cta");
-        cta.href = main.getAttribute("href");
-        cta.textContent = card.getAttribute("data-cta") + (card.getAttribute("data-ext") === "1" ? " ↗" : " →");
-        if (card.getAttribute("data-ext") === "1") { cta.target = "_blank"; cta.rel = "noopener"; } else { cta.removeAttribute("target"); cta.removeAttribute("rel"); }
-        wmOpener = btn;
-        wm.showModal();
-        document.body.style.overflow = "hidden";
+  /* ---------- Work: filters and view more. Without JS every card shows. ---------- */
+  var workGrid = document.querySelector(".js-work-grid");
+  if (workGrid) {
+    var workCards = Array.prototype.slice.call(workGrid.querySelectorAll(".work-card"));
+    var workBar = document.querySelector(".js-work-filters");
+    var workTabs = Array.prototype.slice.call(workBar.querySelectorAll("[data-filter]"));
+    var workToggle = document.querySelector(".js-work-toggle");
+    var workStatus = document.querySelector(".js-work-status");
+    var workPhone = window.matchMedia("(max-width: 699px)");
+    var workFilter = "all", workShown = 0;
+    var workStep = function () { return workPhone.matches ? 4 : 6; };
+    var workMatches = function () {
+      return workCards.filter(function (c) {
+        return workFilter === "all" || c.getAttribute("data-category").split(" ").indexOf(workFilter) !== -1;
+      });
+    };
+    var renderWork = function (announce) {
+      var list = workMatches();
+      workShown = Math.min(Math.max(workShown, workStep()), list.length);
+      workCards.forEach(function (c) { var p = list.indexOf(c); c.hidden = p === -1 || p >= workShown; });
+      workToggle.hidden = list.length <= workStep();
+      workToggle.textContent = workShown < list.length ? "View more" : "View less";
+      if (announce) workStatus.textContent = "Showing " + workShown + " of " + list.length + " projects";
+    };
+    workTabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        workFilter = t.getAttribute("data-filter");
+        workTabs.forEach(function (o) { o.setAttribute("aria-pressed", String(o === t)); });
+        workShown = 0;
+        renderWork(true);
       });
     });
-    var closeWm = function () { wm.close(); };
-    q(".js-work-modal-close").addEventListener("click", closeWm);
-    wm.addEventListener("click", function (e) { if (e.target === wm) closeWm(); });
-    wm.addEventListener("close", function () { document.body.style.overflow = ""; if (wmOpener) wmOpener.focus(); });
+    workToggle.addEventListener("click", function () {
+      var list = workMatches(), from = workShown;
+      if (from < list.length) {
+        workShown = from + workStep();
+        renderWork(true);
+        list[from].querySelector(".work-card__link").focus({ preventScroll: true });
+      } else {
+        workShown = 0;
+        renderWork(true);
+        workBar.scrollIntoView({ block: "start" });
+      }
+    });
+    workPhone.addEventListener("change", function () { renderWork(false); });
+    workBar.hidden = false;
+    renderWork(false);
   }
 
   /* ---------- Reveal on scroll ---------- */
