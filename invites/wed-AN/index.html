@@ -6,9 +6,25 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Ada + Nate · 06.12.2027</title>
 <meta name="theme-color" content="#2f3d2c">
-<link rel="preload" as="image" href="envelope.jpg?v=3">
-<link rel="preload" as="image" href="seal.png?v=3">
-<link rel="preload" as="image" href="photo.jpg?v=3">
+<meta name="description" content="Ada & Nate are getting married. Saturday, June 12, 2027 at Montage Deer Valley, Park City, Utah. Tap the seal to open your invitation.">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dcreativethinking.com/invites/wed-AN/">
+<meta property="og:title" content="Ada & Nate · You're invited">
+<meta property="og:description" content="Saturday, June 12, 2027 · Montage Deer Valley, Park City, Utah. Tap the seal to open your invitation.">
+<meta property="og:image" content="https://dcreativethinking.com/invites/wed-AN/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Green envelope with a white wax seal: Ada & Nate, June 12, 2027, Park City, Utah">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ada & Nate · You're invited">
+<meta name="twitter:description" content="Saturday, June 12, 2027 · Park City, Utah">
+<meta name="twitter:image" content="https://dcreativethinking.com/invites/wed-AN/og.jpg">
+
+<link rel="preload" as="image" href="envelope.webp?v=4" fetchpriority="high">
+<link rel="preload" as="image" href="seal.webp?v=4" fetchpriority="high">
+<link rel="preload" as="image" href="photo.jpg?v=3" fetchpriority="low">
 <link rel="preload" as="font" type="font/woff2" href="fonts/pinyon-script-latin-400-normal.woff2" crossorigin>
 <style>
   @font-face{font-family:'Pinyon Script';src:url(fonts/pinyon-script-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -121,7 +137,7 @@
   .is-open .envelope{pointer-events:none}
   .env-inner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
   .flap-wrap{position:absolute;inset:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
-  .flap{position:absolute;inset:0;background:url(envelope.jpg?v=3) center/100% 100% no-repeat;transition:transform 1.5s var(--ease-io)}
+  .flap{position:absolute;inset:0;background:url(envelope.webp?v=4) center/100% 100% no-repeat;transition:transform 1.5s var(--ease-io)}
   .flap.top{clip-path:polygon(0 0,100% 0,var(--cx) var(--cy))}
   .flap.bottom{clip-path:polygon(0 100%,100% 100%,var(--cx) var(--cy))}
   .flap.left{clip-path:polygon(0 0,0 100%,var(--cx) var(--cy))}
@@ -134,7 +150,7 @@
   .seal-pos{position:absolute;left:var(--cx);top:var(--cy);width:37.9%;aspect-ratio:460/457;transform:translate(-50%,-50%);z-index:2}
   .seal{position:absolute;inset:0;
     filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45)) drop-shadow(0 6px 8px rgba(0,0,0,.28)) drop-shadow(0 16px 22px rgba(0,0,0,.22))}
-  .seal .whole,.seal .half{position:absolute;inset:0;background:url(seal.png?v=3) center/100% 100% no-repeat}
+  .seal .whole,.seal .half{position:absolute;inset:0;background:url(seal.webp?v=4) center/100% 100% no-repeat}
   .seal .half{visibility:hidden;transition:transform 1.1s var(--ease-io),opacity 1s ease}
   .seal .half.l{clip-path:polygon(0 0,52% 0,46% 30%,54% 55%,47% 100%,0 100%)}
   .seal .half.r{clip-path:polygon(52% 0,100% 0,100% 100%,47% 100%,54% 55%,46% 30%)}
@@ -223,11 +239,27 @@
   html[lang="ja"] .lead{font-style:normal;font-size:16px}
   html[lang="ja"] .when .day,html[lang="ja"] .hint,html[lang="ja"] .thanks{font-style:normal}
 
+
+  /* ================= Loading state ================= */
+  /* Until the envelope and seal are decoded, only the green base and a small loader show */
+  .photo,.scrim{visibility:hidden}
+  .is-open .photo,.is-open .scrim{visibility:visible}
+  .envelope,.hint,.lang{opacity:0;transition:opacity .7s ease}
+  .is-ready .envelope,.is-ready .lang{opacity:1}
+  .hint{animation:none}
+  .is-ready .hint{animation:hintIn 1.6s ease .6s both}
+  .is-ready.is-open .hint{animation:none;opacity:0;transition:opacity .4s ease}
+  .loader{position:absolute;left:50%;top:46%;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:4;border-radius:50%;
+    border:1px solid rgba(214,196,150,.25);border-top-color:rgba(214,196,150,.9);animation:spin 1s linear infinite;transition:opacity .4s ease}
+  .is-ready .loader{opacity:0;animation:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
   @media (prefers-reduced-motion: reduce){*{transition-duration:.01s!important;animation:none!important}}
 </style>
 </head>
 <body>
 <main class="stage" id="stage">
+  <div class="loader" aria-hidden="true"></div>
 
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en" aria-pressed="true">EN</button><span>/</span><button type="button" data-lang="ja" aria-pressed="false">日本語</button>
@@ -528,9 +560,23 @@
   }
   fit(); window.addEventListener('resize',fit);
 
+
+  /* ---------- Show the envelope only once its images are ready ---------- */
+  (function(){
+    var srcs=['envelope.webp?v=4','seal.webp?v=4'], left=srcs.length, done=false;
+    function ready(){ if(done) return; done=true; stage.classList.add('is-ready'); }
+    srcs.forEach(function(src){
+      var im=new Image(); im.decoding='async';
+      im.onload=im.onerror=function(){ var d=im.decode?im.decode().catch(function(){}):Promise.resolve(); d.then(function(){ if(--left===0) ready(); }); };
+      im.src=src;
+    });
+    setTimeout(ready,6000); // never block the invite on a slow network
+    window.addEventListener('load',function(){ var p=new Image(); p.src='photo.jpg?v=3'; });
+  })();
+
   var opened=false;
   function open(){
-    if(opened) return; opened=true;
+    if(opened || !stage.classList.contains('is-ready')) return; opened=true;
     env.classList.add('pressed');
     setTimeout(function(){
       stage.classList.add('is-open');
