@@ -334,3 +334,6 @@ hr { border: 0; margin: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .footer__social-link { transition: background-color 120ms ease; }
 }
+
+/* iOS never draws its play button over a background video */
+.footer__bg-media::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }

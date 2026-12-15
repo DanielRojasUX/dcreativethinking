@@ -468,3 +468,6 @@ hr { border: 0; margin: 0; }
   }
 }
 /* ===== END BLOCK ===== */
+
+/* iOS never draws its play button over a background video */
+.hero__bg::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }

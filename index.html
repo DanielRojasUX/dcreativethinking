@@ -56,7 +56,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/agency.css?v=20261215a">
+  <link rel="stylesheet" href="css/agency.css?v=20261215b">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -88,7 +88,7 @@
 
     <!-- ===================== 2. HERO ===================== -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
-      <video class="hero__video js-hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata"
+      <video class="hero__video js-hero-video" data-motion="assets/video/hero-motion.webp?v=20261215b" autoplay muted loop playsinline webkit-playsinline preload="metadata"
              poster="assets/img/hero-poster-frame.webp?v=20261119i" aria-hidden="true">
         <source src="assets/video/hero-720.mp4?v=20261119i" type="video/mp4" media="(max-width: 900px)">
         <source src="assets/video/hero.mp4?v=20261024i" type="video/mp4">
@@ -377,7 +377,7 @@
 
     <!-- ===================== 7. START ===================== -->
     <section class="start" id="start" aria-labelledby="start-title">
-      <video class="start__video js-lazy-video" muted loop playsinline webkit-playsinline preload="none"
+      <video class="start__video js-lazy-video" data-motion="assets/video/footer-motion.webp?v=20261215b" data-motion-pos="97% 30%" muted loop playsinline webkit-playsinline preload="none"
              poster="assets/img/footer-poster-frame.webp?v=20261119i" aria-hidden="true">
         <source data-src="assets/video/footer-720.mp4?v=20261119i" type="video/mp4" media="(max-width: 900px)">
         <source data-src="assets/video/footer.mp4?v=20261118" type="video/mp4">
@@ -419,6 +419,7 @@
     </div>
   </footer>
 
-  <script src="js/agency.js?v=20261215a" defer></script>
+  <script src="js/agency.js?v=20261215b" defer></script>
+  <script src="js/bg-video.js?v=20261215b" defer></script>
 </body>
 </html>

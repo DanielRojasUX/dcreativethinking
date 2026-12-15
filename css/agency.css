@@ -541,3 +541,7 @@ strong { font-weight: 700; }
 /* ---------- Inner pages (no hero): header solid from the start ---------- */
 .page--inner .page-first { padding-top: calc(var(--top-h) + clamp(64px, 8vw, 128px)); }
 .page--inner .builds { margin-bottom: 0; }
+
+/* iOS never draws its play button over a background video */
+.hero__video::-webkit-media-controls-start-playback-button,
+.start__video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }

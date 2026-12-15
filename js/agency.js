@@ -57,6 +57,7 @@
   /* ---------- Parallax: hero content and video drift as the page slides over ---------- */
   var heroGrid = document.querySelector(".hero__grid");
   var heroVideo = document.querySelector(".js-hero-video");
+  if (heroVideo) heroVideo.addEventListener("motionswap", function (e) { heroVideo = e.detail; });
   var drifts = Array.prototype.slice.call(document.querySelectorAll(".js-drift"));
   if (!reduce.matches) {
     var pTick = false;

@@ -85,12 +85,12 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
 
   <!-- Consolidated Stylesheets -->
-  <link rel="stylesheet" href="../css/hero.css?v=20261024s">
+  <link rel="stylesheet" href="../css/hero.css?v=20261215b">
   <link rel="stylesheet" href="../css/my-work.css?v=20261026b">
   <link rel="stylesheet" href="../css/milk.css?v=20261024r">
   <link rel="stylesheet" href="../css/process.css?v=20261024q">
   <link rel="stylesheet" href="../css/testimonials.css?v=20261026p">
-  <link rel="stylesheet" href="../css/footer.css?v=20261024q">
+  <link rel="stylesheet" href="../css/footer.css?v=20261215b">
   <link rel="stylesheet" href="../css/reveal.css?v=20261026a">
 
   <style>
@@ -157,7 +157,7 @@
   <section class="hero" id="hero-top">
     <div class="hero__panel">
 
-      <video class="hero__bg" id="heroVideo"
+      <video class="hero__bg" id="heroVideo" data-motion="../assets/video/hero-motion.webp?v=20261215b"
              autoplay muted loop playsinline webkit-playsinline preload="auto"
              poster="../assets/img/hero-poster.webp">
         <source src="../assets/video/hero.webm?v=20261024i" type="video/webm">
@@ -1312,7 +1312,7 @@
     <h2 id="footer-heading" class="footer__sr-only">About and contact</h2>
 
     <div class="footer__bg">
-      <video class="footer__bg-media" id="footerVideo"
+      <video class="footer__bg-media" id="footerVideo" data-motion="../assets/video/footer-motion.webp?v=20261215b" data-motion-pos="4% 50%"
              muted loop playsinline webkit-playsinline preload="none"
              poster="../assets/img/footer-poster.webp" aria-hidden="true">
         <source src="../assets/video/footer.mp4" type="video/mp4">
@@ -1385,6 +1385,7 @@
   <script src="../js/process.js"></script>
   <script src="../js/footer.js?v=20261026p"></script>
   <script src="../js/reveal.js?v=20261026b"></script>
+  <script src="../js/bg-video.js?v=20261215b"></script>
 
   <script>try { sessionStorage.setItem("dctFrom", "portfolio"); } catch (e) {}</script>
 </body>
