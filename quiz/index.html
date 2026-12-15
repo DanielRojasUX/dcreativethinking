@@ -302,6 +302,8 @@
   .fallback .btn { text-align: center; text-decoration: none; }
   .btn--wa { background: #1fa855; color: #fff; }
   .btn--wa:hover { background: #178a45; }
+  .done-card .btn--wa { display: block; margin-top: 16px; text-align: center; text-decoration: none; }
+  #skipBooking { text-align: center; text-decoration: none; }
   .btn--outline { background: #fff; color: var(--ink); border: 1.5px solid var(--line); text-align: center; text-decoration: none; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
@@ -440,7 +442,7 @@
     <p class="status status--error" id="bookingError" role="alert"></p>
     <div class="actions actions--stack">
       <button class="btn btn--primary" type="button" id="bookBtn" disabled>Confirmar llamada</button>
-      <button class="btn btn--ghost" type="button" id="skipBooking">Prefiero que me escribas tú</button>
+      <a class="btn btn--ghost" id="skipBooking" href="https://wa.me/13852019909" target="_blank" rel="noopener">Prefiero mandarte un WhatsApp</a>
     </div>
   </section>
 
@@ -454,7 +456,8 @@
     </div>
     <div class="done-card" id="doneNoCall" hidden>
       <strong>Recibí tus respuestas</strong>
-      <span>Te escribo por WhatsApp en estos días para ponernos de acuerdo.</span>
+      <span>Mándame un mensaje por WhatsApp y nos ponemos de acuerdo.</span>
+      <a class="btn btn--wa" href="https://wa.me/13852019909" target="_blank" rel="noopener">Abrir WhatsApp</a>
     </div>
     <p class="status" id="doneChange">Si necesitas cambiar la hora, responde a la invitación o escríbeme a <a href="mailto:daniel@dcreativethinking.com">daniel@dcreativethinking.com</a>.</p>
 
